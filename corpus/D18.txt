@@ -1,0 +1,2 @@
+Building Android software
+For years, most Android applications were written in Java. A developer writes the code, tests the software on a virtual phone and publishes it in a store. Kotlin, a newer programming language, now competes with Java, but both run on the same kind of virtual machine.

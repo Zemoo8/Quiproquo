@@ -1,0 +1,2 @@
+Data science with Python
+Python has become the main programming language of data science. A developer can load a table, clean the data and draw a chart in a few lines of code. Libraries written in C make the software fast, while the language itself stays simple.

@@ -1,0 +1,2 @@
+A readable programming language
+Python is a programming language created by Guido van Rossum and first released in 1991. Its code is easy to read, because blocks are marked by indentation. The name does not come from the reptile but from the comedy group Monty Python. Beginners often choose it as a first programming language.

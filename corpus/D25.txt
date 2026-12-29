@@ -1,0 +1,2 @@
+Renting computers by the hour
+Amazon opened its cloud service in 2006. Instead of buying servers, a company rents computers online and pays only for what it uses. The cloud brings Amazon a large part of its profit, and many well known online services depend on its servers.

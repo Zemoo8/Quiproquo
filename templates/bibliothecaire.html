@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block page %}
+<h1>Ajouter un livre</h1>
+{% if message %}<p><b>{{ message }}</b></p>{% endif %}
+<form class="ajout" method="post">
+  <label>Titre <input name="titre" required></label>
+  <label>Texte en anglais <textarea name="texte" rows="8" required></textarea></label>
+  <label>Code du bibliothécaire <input name="code" type="password" required></label>
+  <button>Ajouter</button>
+</form>
+{% endblock %}

@@ -1,0 +1,2 @@
+Write once, run anywhere
+Java is a programming language released by Sun Microsystems in 1995. The compiler turns code into bytecode, which runs on a virtual machine. The same software can therefore work on different computers. Java remains common in banks and large companies.

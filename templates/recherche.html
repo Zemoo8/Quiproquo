@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block page %}
+{% if not requete %}<h1>Apprendre l'anglais, un mot et tous ses sens.</h1>{% endif %}
+<form class="recherche">
+  <input name="q" value="{{ requete }}" placeholder="mercury" aria-label="Requête en anglais" autofocus>
+  <button>Rechercher</button>
+</form>
+<p class="exemples">
+  {% for mot in ["mercury", "jaguar", "python", "java", "apple"] %}
+  <a href="{{ url_for('accueil', q=mot) }}">{{ mot }}</a>
+  {% endfor %}
+</p>
+
+{% if requete %}
+<p>{{ scores | length }} document(s){% if noms %}, {{ groupes | length }} sens possibles{% endif %}</p>
+
+{% for groupe in groupes if groupe %}
+<section class="sens{{ loop.index }}">
+  {% if noms %}
+  {% set nom = noms[loop.index0] %}
+  <h2><a href="{{ url_for('accueil', q=requete ~ ' ' ~ nom) }}">{{ requete }} {{ nom }}</a></h2>
+  {% endif %}
+  {% for doc in groupe %}
+  {% set titre, texte = corpus[doc].split("\n", 1) %}
+  {% set debut, point, suite = texte.partition(". ") %}
+  <article>
+    <h3>{{ titre }} <small>{{ "%.3f" | format(scores[doc]) }}</small></h3>
+    <details><summary>{{ debut }}{{ point }}</summary>{{ suite }}</details>
+    <a class="telecharger" href="{{ url_for('telecharger', doc=doc) }}">Télécharger</a>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

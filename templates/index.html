@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block page %}
+<h1>Fichier inverse</h1>
+<p class="gris">{{ moteur.nb_documents }} documents, {{ moteur.fichier_inverse | length }} termes. Ctrl+F pour chercher un terme.</p>
+<table>
+  <tr><th>Terme</th><th>idf</th><th>Documents (tf)</th></tr>
+  {% for terme, posting in moteur.fichier_inverse | dictsort %}
+  <tr>
+    <td><b>{{ terme }}</b></td>
+    <td>{{ "%.3f" | format(moteur.idf(terme)) }}</td>
+    <td>{% for doc, tf in posting.items() %}{{ doc }} ({{ tf }}){{ ", " if not loop.last }}{% endfor %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
